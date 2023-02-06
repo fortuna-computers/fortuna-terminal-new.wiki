@@ -22,17 +22,17 @@ For every message, the following response is sent:
 
 Where RR is:
 
-- *0x1*: Frame received correctly.
-- *0x2*: Invalid checksum, please resend.
-- *0x3*: Broken message, please resend.
-- *0x4*: Message error - do not resend. This will be case if the message was resent several times and it's always invalid.
+- `0x1`: Frame received correctly.
+- `0x2`: Invalid checksum, please resend.
+- `0x3`: Broken message, please resend.
+- `0x4`: Message error - do not resend. This will be case if the message was resent several times and it's always invalid.
 
 ## COMMAND
 
 There are two types of commands: statements and queries.
 
-* *Statements* don't require a response. While a response might need to be sent to the frame, it'll not contain any responses to that particular statement.
-* *Queries* require a response. In this case, that response needs to be sent in a different frame. The device that is sending a query should not send any other commands until it received a response - not even in the same frame.
+* **Statements** don't require a response. While a response might need to be sent to the frame, it'll not contain any responses to that particular statement.
+* **Queries** require a response. In this case, that response needs to be sent in a different frame. The device that is sending a query should not send any other commands until it received a response - not even in the same frame.
 
 Commands can be fixed or variable length. Fixed length commands are in this format:
 
@@ -44,6 +44,6 @@ and variable length commands are in this format:
 
 where:
 
-* *CMD* - byte that describes the command (enum).
-* *CL* - for variable length commands, the number of bytes that is being attached to that command.
-* *Parameters* - a list of parameters, whose length can vary depending on the command. It can be also zero.
+* **CMD** - byte that describes the command (enum).
+* **CL** - for variable length commands, the number of bytes that is being attached to that command.
+* **Parameters** - a list of parameters, whose length can vary depending on the command. It can be also zero.
