@@ -12,7 +12,7 @@ FRAME only takes care of flow control. The sender of the message will send it in
 * `ML`: message length, in number of bytes (maximum 32)
 * `Bytes...`: the message itself
 * `CK`: checksum
-* `ST`: frame stop: 0x42
+* `ST`: frame stop: 0x6e
 
 Frames are always sent whole. A frame can contain one or more commands, or commands might be broken in multiple frames. A frame contains a maximum of 32 command bytes, but it can be smaller than that.
 
@@ -48,4 +48,13 @@ where:
 * `CL` - for variable length commands, the number of bytes that is being attached to that command.
 * `Parameters` - a list of parameters, whose length can vary depending on the command. It can be also zero.
 
-# Example
+## Example
+
+This is an example of setting the color to red, and the writing Hello on the screen:
+
+* `[5a]` - start of frame
+* `[09]` - message length: 9 bytes
+* `[28] [01]` - command: set color (0x28) as red (0x1)
+* `[21] [05] [48] [64] [6c] [6c] [6f]` - command: write text (0x21) of 5 characters (0x5)
+* `[??]` - checksum
+* `[6e]` - end of frame
