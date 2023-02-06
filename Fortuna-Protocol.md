@@ -48,6 +48,8 @@ where:
 * `CL` - for variable length commands, the number of bytes that is being attached to that command.
 * `Parameters` - a list of parameters, whose length can vary depending on the command. It can be also zero.
 
+The list of commands and parameters can be found here: [fortuna-protocol.h](https://github.com/andrenho/fortuna-terminal/blob/master/fortuna-protocol.h)
+
 ## Example
 
 This is an example of setting the color to red, and the writing Hello on the screen:
