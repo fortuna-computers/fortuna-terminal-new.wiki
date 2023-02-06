@@ -47,3 +47,5 @@ where:
 * `CMD` - byte that describes the command (enum).
 * `CL` - for variable length commands, the number of bytes that is being attached to that command.
 * `Parameters` - a list of parameters, whose length can vary depending on the command. It can be also zero.
+
+# Example
