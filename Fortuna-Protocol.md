@@ -11,7 +11,7 @@ FRAME only takes care of flow control. The sender of the message will send it in
 * `SS`: frame start: 0x5e
 * `ML`: message length, in number of bytes (maximum 32)
 * `Bytes...`: the message itself
-* `CK`: checksum (a XOR of all bytes in the message)
+* `CK`: checksum (a XOR of all bytes in the message - start/end of frame and length not inclcuded)
 * `ST`: frame stop: 0x6e
 
 Frames are always sent whole. A frame can contain one or more commands, or commands might be broken in multiple frames. A frame contains a maximum of 32 command bytes, but it can be smaller than that.
