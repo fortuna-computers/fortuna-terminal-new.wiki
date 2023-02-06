@@ -38,3 +38,12 @@ Commands can be fixed or variable length. Fixed length commands are in this form
 
 `[CMD] [Parameters...]`
 
+and variable length commands are in this format:
+
+`[CMD] [CL] [Bytes...]`
+
+where:
+
+* *CMD* - byte that describes the command (enum).
+* *CL* - for variable length commands, the number of bytes that is being attached to that command.
+* *Parameters* - a list of parameters, whose length can vary depending on the command. It can be also zero.
