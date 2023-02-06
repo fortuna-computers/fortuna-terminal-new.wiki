@@ -29,3 +29,12 @@ Where RR is:
 
 ## COMMAND
 
+There are two types of commands: statements and queries.
+
+* *Statements* don't require a response. While a response might need to be sent to the frame, it'll not contain any responses to that particular statement.
+* *Queries* require a response. In this case, that response needs to be sent in a different frame. The device that is sending a query should not send any other commands until it received a response - not even in the same frame.
+
+Commands can be fixed or variable length. Fixed length commands are in this format:
+
+`[CMD] [Parameters...]`
+
