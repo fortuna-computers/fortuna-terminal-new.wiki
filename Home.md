@@ -1,1 +1,1 @@
-Welcome to the fortuna-terminal wiki!
+See here the documentation on the [Fortuna Terminal protocol](https://github.com/andrenho/fortuna-terminal/wiki/Fortuna-Protocol).
