@@ -58,3 +58,7 @@ This is an example of setting the color to red, and the writing Hello on the scr
 * `[21] [05] [48] [64] [6c] [6c] [6f]` - command: write text (0x21) of 5 characters (0x5)
 * `[??]` - checksum
 * `[6e]` - end of frame
+
+The response is:
+
+* `[01] [01] [01]` - Ok.
