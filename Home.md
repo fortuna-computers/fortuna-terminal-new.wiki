@@ -10,5 +10,5 @@ See here the documentation on the [Fortuna Terminal protocol](https://github.com
 
 ```mermaid
 flowchar LR
-  Comm Module --> Protocol
+  comm(Comm Module) --> Protocol
 ```
