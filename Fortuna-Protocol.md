@@ -4,12 +4,12 @@ Every message is transmitted in two layers: FRAME and COMMAND.
 
 ## FRAME
 
-FRAME only takes care of flow control. The sender of the message will send it in the following format:
+FRAME only takes care of flow control. A frame has up to 48 bytes. The sender of the message will send it in the following format:
 
 `[SS] [ML] [ML] [Bytes...] [CK] [ST]`, where:
 
 * `SS`: frame start: 0x5e
-* `ML`: message length, in number of bytes (maximum 32)
+* `ML`: message length, in number of bytes (maximum 43)
 * `Bytes...`: the message itself
 * `CK`: checksum (a XOR of all bytes in the message - start/end of frame and length not inclcuded)
 * `ST`: frame stop: 0x6e
