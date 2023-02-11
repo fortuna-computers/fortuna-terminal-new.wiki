@@ -4,7 +4,7 @@ Every message is transmitted in two layers: FRAME and COMMAND.
 
 ## FRAME
 
-FRAME only takes care of flow control. A frame has up to 48 bytes. The sender of the message will send it in the following format:
+FRAME only takes care of flow control. The sender of the message will send it in the following format:
 
 `[SS] [ML] [ML] [Bytes...] [CK] [ST]`, where:
 
@@ -14,7 +14,7 @@ FRAME only takes care of flow control. A frame has up to 48 bytes. The sender of
 * `CK`: checksum (a XOR of all bytes in the message - start/end of frame and length not inclcuded)
 * `ST`: frame stop: 0x6e
 
-Frames are always sent whole. A frame can contain one or more commands, or commands might be broken in multiple frames. A frame contains a maximum of 32 command bytes, but it can be smaller than that.
+Frames are always sent whole. A frame can contain one or more commands, but commands are never broken. A frame contains a maximum of 48 command bytes, but it can be smaller than that.
 
 For every message, the following response is sent:
 
