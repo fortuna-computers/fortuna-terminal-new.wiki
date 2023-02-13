@@ -14,7 +14,7 @@ FRAME only takes care of flow control. The sender of the message will send it in
 * `CK`: checksum (a XOR of all bytes in the message - start/end of frame and length not inclcuded)
 * `ST`: frame stop: 0x6e
 
-Frames are always sent whole. A frame can contain one or more commands, but commands are never broken. A frame contains a maximum of 48 command bytes, but it can be smaller than that.
+Frames are always sent whole. A frame can contain one single unbroken message. A frame contains a maximum of 48 command bytes, but it can be smaller than that.
 
 For every message, the following response is sent:
 
@@ -27,26 +27,12 @@ Where RR is:
 - `0x3`: Broken message, please resend.
 - `0x4`: Message error - do not resend. This will be case if the message was resent several times and it's always invalid.
 
-## COMMAND
+## MESSAGES
 
-There are two types of commands: statements and queries.
+There are two types of messages: commands and queries.
 
-* **Statements** don't require a response. While a response might need to be sent to the frame, it'll not contain any responses to that particular statement.
+* **Commands** don't require a response. While a response might need to be sent to the frame, it'll not contain any responses to that particular command.
 * **Queries** require a response. In this case, that response needs to be sent in a different frame. The device that is sending a query should not send any other commands until it received a response - not even in the same frame.
-
-Commands can be fixed or variable length. Fixed length commands are in this format:
-
-`[CMD] [Parameters...]`
-
-and variable length commands are in this format:
-
-`[CMD] [CL] [Bytes...]`
-
-where:
-
-* `CMD` - byte that describes the command (enum).
-* `CL` - for variable length commands, the number of bytes that is being attached to that command.
-* `Parameters` - a list of parameters, whose length can vary depending on the command. It can be also zero.
 
 The list of commands and parameters can be found here: [fortuna-protocol.h](https://github.com/andrenho/fortuna-terminal/blob/master/fortuna-protocol.h)
 
