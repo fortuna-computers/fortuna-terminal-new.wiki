@@ -34,7 +34,7 @@ There are two types of messages: commands and queries.
 * **Commands** don't require a response. While a response might need to be sent to the frame, it'll not contain any responses to that particular command.
 * **Queries** require a response. In this case, that response needs to be sent in a different frame. The device that is sending a query should not send any other commands until it received a response - not even in the same frame.
 
-The list of commands and parameters can be found here: [fortuna-protocol.h](https://github.com/andrenho/fortuna-terminal/blob/master/fortuna-protocol.h)
+The list of commands and parameters can be found here: [fortuna-protocol.h](https://github.com/andrenho/fortuna-terminal/blob/master/fortuna-protocol/fortuna-protocol.h)
 
 ## Example
 
