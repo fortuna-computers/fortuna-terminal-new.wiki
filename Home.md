@@ -18,16 +18,16 @@ The following communication modes are supported:
 
 More than one protocol / communication mode pair can be used at the same time. This is the list of possible protocol / communication mode combinations:
 
-| Communication mode | ANSI | Fortuna | VSYNC |
-|--------------------|------|---------|-------|
-| UART               | Yes  | Yes     | Wire  |
-| I²C                | No   | Yes     | Wire  |
-| SPI                | No   | Yes     | Wire  |
-| TCP/IP             | Yes  | Yes     | Protocol |
-| Pipes              | Yes  | Yes     | Protocol |
-| PTY                | Yes  | No      | N/A |
-| Echo               | Yes  | No      | N/A |
-| Debug              | Yes  | Yes     | N/A |
+| Communication mode | ANSI | Fortuna | VSYNC    | Can use CMD |
+|--------------------|------|---------|----------|-------------|
+| UART               | Yes  | Yes     | Wire     | Yes
+| I²C                | No   | Yes     | Wire     | Yes
+| SPI                | No   | Yes     | Wire     | Yes
+| TCP/IP             | Yes  | Yes     | Protocol | No
+| Pipes              | Yes  | Yes     | Protocol | No
+| PTY                | Yes  | No      | N/A      | N/A
+| Echo               | Yes  | No      | N/A      | N/A
+| Debug              | Yes  | Yes     | N/A      | N/A
 
 # Application architecture
 
