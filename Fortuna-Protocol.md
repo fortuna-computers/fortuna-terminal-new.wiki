@@ -1,4 +1,9 @@
-Fortuna Protocol is a communication protocol that can run on top of other low-lever protocols (such as UART, SPI or I²C), providing error detection, flow control and retransmission in case of error.
+Fortuna Protocol is a communication protocol that can run on top of other low-lever protocols (such as UART, SPI or I²C).
+
+Contrary to common sense, when using this protocol the terminal is the master, and the computer is the slave. This is because RPI and I²C don't work in slave mode in Raspberry Pi.
+
+
+
 
 Every message is transmitted in two layers: FRAME and COMMAND.
 
