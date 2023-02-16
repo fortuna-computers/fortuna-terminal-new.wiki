@@ -13,12 +13,21 @@ The following communication modes are supported:
 - **TCP/IP** - allows other computers to connect remotely. Supports communication via Wi-Fi.
 - **Pipes** - allows for communication within the same computer.
 - **PTY** - opens a connection to the Linux terminal underneath.
-- Echo - it'll just reply the events that it receives. Used for debugging.
-- Debug - communicates via hex values over stdin/stdout. Used for debugging.
+- *Echo* - it'll just reply the events that it receives. Used for debugging.
+- *Debug* - communicates via hex values over stdin/stdout. Used for debugging.
 
-More than one protocol / communication mode pair can be used at the same time.
+More than one protocol / communication mode pair can be used at the same time. This is the list of possible protocol / communication mode combinations:
 
-
+| Communication mode | ANSI | Fortuna | VSYNC |
+|--------------------|------|---------|-------|
+| UART               | Yes  | Yes     | Wire  |
+| I²C                | No   | Yes     | Wire  |
+| SPI                | No   | Yes     | Wire  |
+| TCP/IP             | Yes  | Yes     | Protocol |
+| Pipes              | Yes  | Yes     | Protocol |
+| PTY                | Yes  | No      | N/A |
+| Echo               | Yes  | No      | N/A |
+| Debug              | Yes  | Yes     | N/A |
 
 # Application architecture
 
