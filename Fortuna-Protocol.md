@@ -11,6 +11,8 @@ Communication is always initiated by the terminal. The terminal will send the fo
 - `0x03` - informs the computer of an event. The following bytes will contain the event.
 - `0x04` - for some communication modes (such as TCP/IP and Pipes), inform of a VSYNC. For others, this information is relayed through a wire.
 
+The query is send periodically to ask for new events. In some protocols (such as UART, SPI and I²C), the CMD wire can optionally be used to inform the terminal that new data is available. In this case, the query is only sent when the wire reports a new command.
+
 
 Every message is transmitted in two layers: FRAME and COMMAND.
 
