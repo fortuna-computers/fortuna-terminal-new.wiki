@@ -1,8 +1,15 @@
 Fortuna Protocol is a communication protocol that can run on top of other low-lever protocols (such as UART, SPI or I²C).
 
-Contrary to what would be intuitive, when using this protocol **the terminal is the master, and the computer is the slave**. This is because RPI and I²C don't work in slave mode in Raspberry Pi.
+Contrary to what would be intuitive, when using this protocol **the terminal is the master, and the computer is the slave**. This is because SPI and I²C don't work in slave mode in Raspberry Pi.
 
+### REQUEST
 
+Communication is always initiated by the terminal. The terminal will send the following byte to the computer:
+
+- `0x01` - query for the next command. If there's no next command the computer can either send `0xFF` or do nothing. This request expires in 50 ms. If a command is send, the first byte needs to be `0x5e`.
+- `0x02` - asks the computer to resend the last command. If the computer complies, it needs to send the byte `0x34` before communication, otherwise the terminal will interpret as a new command.
+- `0x03` - informs the computer of an event. The following bytes will contain the event.
+- `0x04` - for some communication modes (such as TCP/IP and Pipes), inform of a VSYNC. For others, this information is relayed through a wire.
 
 
 Every message is transmitted in two layers: FRAME and COMMAND.
