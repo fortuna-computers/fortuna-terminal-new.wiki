@@ -5,6 +5,7 @@ Mouse input is reported by the terminal with the following escape code sequences
 | Sequence   | Action |
 |------------|--------|
 | ESC * Ps B | Mouse button P1 was pressed in position P2 (X) and P3 (Y). |
+| ESC * Ps R | Mouse button P1 was released in position P2 (X) and P3 (Y). |
 | ESC * Ps M | Mouse was moved to position P2 (X) and P3 (Y) while pressing button P1. Only when reporting of mouse moves is enabled. |
 
 The computer can configure these options in the terminal:
@@ -17,7 +18,13 @@ The computer can configure these options in the terminal:
 
 # Joystick input
 
+The joystick state follows this 16-bit bitset:
 
+| Bit | Button |
+|-----|--------|
+| 0   | Left |
+| 0   | Left |
+| 0   | Left |
 
 # Graphics
 
