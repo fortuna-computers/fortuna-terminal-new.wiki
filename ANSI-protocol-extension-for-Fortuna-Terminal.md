@@ -54,12 +54,23 @@ The terminal is in text mode (80 columns) by default. For displaying graphics an
 
 ## Graphics setup
 
-These are calls used to setup the state machine sprites.
+These are calls used to setup the state machine sprites and tiles. Sprites and tiles are 16x16. There can be 512 different sprites, and 512 different tiles. The tiles can be used to make up maps - there can be 64 maps with a maximum of 512x512 tiles.
 
-TODO - create sprites/tiles
-TODO - create maps
+| Sequence   | Action |
+|------------|--------|
+| ESC * Ps t | Create/update tile P1 with the following 256 colors. |
+| ESC * Ps s | Create/update sprite P1 with the following 256 colors. |
+| ESC * Ps m | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. |
 
 ## Graphics draw
+
+On the screen, there are these layers available:
+
+| Layer | Description |
+| 0     | Deep background (only background color) |
+| 1     | Tilemap 1, moveable |
+
+
 
 # Audio
 
