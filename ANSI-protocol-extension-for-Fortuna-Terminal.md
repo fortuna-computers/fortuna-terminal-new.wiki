@@ -54,6 +54,8 @@ The terminal is in text mode (80 columns) by default. For displaying graphics an
 
 ## Graphics setup
 
+These are calls used to setup the state machine sprites.
+
 TODO - create sprites/tiles
 TODO - create maps
 
