@@ -67,11 +67,13 @@ These are calls used to setup the state machine sprites and tiles. Sprites and t
 On the screen, there are these layers available:
 
 | Layer | Description |
+|-------|-------------|
 | 0     | Deep background (only background color) |
 | 1     | Tilemap 1, moveable |
 | 2     | Tilemap 2, moveable |
 | 4     | Sprites |
 | 6     | UI Tilemap, not moveable |
+
 
 
 # Audio
