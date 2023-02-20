@@ -52,7 +52,15 @@ The terminal is in text mode (80 columns) by default. For displaying graphics an
 |------------|--------|
 | ESC * Ps g | Enable (P1 = 1) or disable (0) graphics mode. |
 
+## Graphics setup
+
+TODO - create sprites/tiles
+TODO - create maps
+
+## Graphics draw
 
 # Audio
 
+## Audio setup
 
+## Audio playing
