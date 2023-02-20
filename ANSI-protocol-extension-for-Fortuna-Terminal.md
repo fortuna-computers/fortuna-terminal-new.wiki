@@ -74,10 +74,12 @@ On the screen, there are these layers available:
 | 4     | Sprites |
 | 6     | UI Tilemap, not moveable |
 
-These are the commands to draw graphics. Fortuna terminal is a state machine, so it will keep whatever is configured until configuration is changed. The VSYNC wire can be used to get the right moment to make these changes.
+These are the commands to draw graphics. Fortuna terminal is a state machine, so it will keep whatever is configured until configuration is changed. The VSYNC wire can be used to get the best moment to make these changes.
 
 | Sequence   | Action |
 |------------|--------|
+| ESC * Ps B | Set background color on the background layer |
+| ESC * Ps P | Change the palette for layer P1 with the following 48 (0-255) color values |
 | ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 |
 | ESC * Ps M | On layer P1, set the map (P2) and position (P3, P4) |
 | ESC * Ps S | Configure sprite P1 to be visible (P2), mirrored (P3), priority (P4) and in position P5, P6. |
