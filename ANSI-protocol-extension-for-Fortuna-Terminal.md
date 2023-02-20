@@ -20,7 +20,7 @@ The computer can configure these options in the terminal:
 
 The joystick buttons are numbered as follows:
 
-| Number| Joystick Button | Keyboard button (if joystick emulation on)
+| Number| Joystick Button | Keyboard button (if joystick emulation on) |
 |-----|--------|
 | 0   | Left | Left key |
 | 1   | Right | Right key |
