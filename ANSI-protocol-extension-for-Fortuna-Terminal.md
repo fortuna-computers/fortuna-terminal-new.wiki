@@ -18,16 +18,39 @@ The computer can configure these options in the terminal:
 
 # Joystick input
 
-The joystick state follows this 16-bit bitset:
+The joystick buttons are numbered as follows:
 
-| Bit | Button |
+| Number| Joystick Button | Keyboard button (if joystick emulation on)
 |-----|--------|
-| 0   | Left |
-| 0   | Left |
-| 0   | Left |
+| 0   | Left | Left key |
+| 1   | Right | Right key |
+| 2   | Up | Up key |
+| 3   | Down | Down key |
+| 4   | A | Z |
+| 5   | B | X |
+| 6   | X | A |
+| 7   | Y | S |
+
+Whenever the joystick state changes, the following update is sent:
+
+| Sequence   | Action |
+|------------|--------|
+| ESC * Ps J | A joystick update happened. P1 is the joystick number (starting at 1), P2 is (pressed=0, released=1) and P3 is the button.
+
+The computer can configure these options in the terminal:
+
+| Sequence   | Action |
+|------------|--------|
+| ESC * Ps j | Enable (P1 = 1) or disable (0) joystick emulation via keyboard. |
+
 
 # Graphics
 
+The terminal is in text mode (80 columns) by default. For displaying graphics and using all the extended modes, it need to be swapped to the graphical mode, which supports 40-column text, and a 256x256 graphical canvas.
+
+| Sequence   | Action |
+|------------|--------|
+| ESC * Ps g | Enable (P1 = 1) or disable (0) graphics mode. |
 
 
 # Audio
