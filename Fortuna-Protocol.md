@@ -1,3 +1,5 @@
+# **_DEPRECATED_**
+
 Fortuna Protocol is a communication protocol that can run on top of other low-lever protocols (such as UART, SPI or I²C).
 
 Contrary to what would be intuitive, when using this protocol **the terminal is the master, and the computer is the slave**. This is because SPI and I²C don't work in slave mode in Raspberry Pi.
