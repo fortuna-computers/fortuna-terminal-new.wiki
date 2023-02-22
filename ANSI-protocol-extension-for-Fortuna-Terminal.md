@@ -2,8 +2,8 @@
 
 | Sequence   | Action         |
 |------------|----------------|
-| ESC * r    | Reset terminal |
-| ESC * x    | Reset computer |
+| ESC * r    | Reset terminal (clear screen and put it back in original state) |
+| ESC * x    | Reset computer (pull RESET line low) |
 
 # Mouse input
 
