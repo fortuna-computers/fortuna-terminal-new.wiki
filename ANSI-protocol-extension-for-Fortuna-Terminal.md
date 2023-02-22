@@ -61,12 +61,12 @@ The terminal is in text mode (80 columns) by default. For displaying graphics an
 
 ## Graphics setup
 
-These are calls used to setup the state machine sprites and tiles. Sprites and tiles are 16x16. There can be 512 different sprites, and 512 different tiles. The tiles can be used to make up maps - there can be 64 maps with a maximum of 512x512 tiles.
+These are calls used to setup the state machine sprites and tiles. Sprites and tiles are 16x16. There can be 512 different sprites images, and 512 different tiles images. At most 128 sprites can be in the screen at the same time. The tiles can be used to make up maps - there can be 64 maps with a maximum of 512x512 tiles.
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps t | Create/update tile P1 with the following 256 colors. |
-| ESC * Ps s | Create/update sprite P1 with the following 256 colors. |
+| ESC * Ps t | Create/update tile image P1 with the following 256 colors. |
+| ESC * Ps s | Create/update sprite image P1 with the following 256 colors. |
 | ESC * Ps m | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. |
 
 ## Graphics draw
@@ -89,7 +89,7 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 | ESC * Ps P | Change the palette for layer P1 with the following 48 (0-255) color values |
 | ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 |
 | ESC * Ps M | On layer P1, set the map (P2) and position (P3, P4) |
-| ESC * Ps S | Configure sprite P1 to be visible (P2), mirrored (P3), priority (P4) and in position P5, P6. |
+| ESC * Ps S | Configure sprite P1 to use sprite image P2 and have Z-order P3 (lower is superior), visibility (P4=0 invisible), mirrored (P5=0 not mirrored), and in position P6, P7. |
 | ESC * Ps C | Subscribe to receive collisions between sprite P1 and P2. |
 
 Whenever a collision happens between two subscribed sprites, the following notification is sent:
