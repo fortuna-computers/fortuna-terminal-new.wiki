@@ -1,3 +1,10 @@
+# Configuration
+
+| Sequence   | Action         |
+|------------|----------------|
+| ESC * r    | Reset terminal |
+| ESC * x    | Reset computer |
+
 # Mouse input
 
 Mouse input is reported by the terminal with the following escape code sequences:"
