@@ -29,14 +29,18 @@ The joystick buttons are numbered as follows:
 
 | Number| Joystick Button | Keyboard button (if joystick emulation on) |
 |-----|--------|-|
-| 0   | Left | Left key |
-| 1   | Right | Right key |
-| 2   | Up | Up key |
-| 3   | Down | Down key |
-| 4   | A | Z |
-| 5   | B | X |
-| 6   | X | A |
-| 7   | Y | S |
+| 16  | Left | Left key |
+| 17  | Right | Right key |
+| 18  | Up | Up key |
+| 19  | Down | Down key |
+| 1   | A | X |
+| 2   | B | Z |
+| 0   | X | S |
+| 3   | Y | A |
+| 9   | Start | Enter |
+| 8   | Select | Tab |
+| 4   | L | Q |
+| 5   | R | W |
 
 Whenever the joystick state changes, the following update is sent:
 
