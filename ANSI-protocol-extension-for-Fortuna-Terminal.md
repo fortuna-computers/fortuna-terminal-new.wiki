@@ -11,9 +11,9 @@ Mouse input is reported by the terminal with the following escape code sequences
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps B | Mouse button P1 was pressed in position P2 (X) and P3 (Y). |
-| ESC * Ps R | Mouse button P1 was released in position P2 (X) and P3 (Y). |
-| ESC * Ps M | Mouse was moved to position P2 (X) and P3 (Y) while pressing button P1. Only when reporting of mouse moves is enabled. |
+| ESC # Ps B | Mouse button P1 was pressed in position P2 (X) and P3 (Y). |
+| ESC # Ps R | Mouse button P1 was released in position P2 (X) and P3 (Y). |
+| ESC # Ps M | Mouse was moved to position P2 (X) and P3 (Y) while pressing button P1. Only when reporting of mouse moves is enabled. |
 
 The computer can configure these options in the terminal:
 
@@ -42,7 +42,7 @@ Whenever the joystick state changes, the following update is sent:
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps J | A joystick update happened. P1 is the joystick number (starting at 1), P2 is (pressed=0, released=1) and P3 is the button.
+| ESC # Ps J | A joystick update happened. P1 is the joystick number (starting at 1), P2 is (pressed=0, released=1) and P3 is the button.
 
 The computer can configure these options in the terminal:
 
@@ -96,7 +96,7 @@ Whenever a collision happens between two subscribed sprites, the following notif
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps c | A collision (P1=0) or separation(P1=1) happened between sprites P2 and P3. |
+| ESC # Ps c | A collision (P1=0) or separation(P1=1) happened between sprites P2 and P3. |
 
 
 # Audio
