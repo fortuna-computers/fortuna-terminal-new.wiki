@@ -42,7 +42,8 @@ Whenever the joystick state changes, the following update is sent:
 
 | Sequence   | Action |
 |------------|--------|
-| ESC # Ps J | A joystick update happened. P1 is the joystick number (starting at 1), P2 is (pressed=0, released=1) and P3 is the button.
+| ESC # Ps J | A joystick button press happened. P1 is the joystick number (starting at 1), P2 is the button. |
+| ESC # Ps J | A joystick button release happened. P1 is the joystick number (starting at 1), P2 is the button. |
 
 The computer can configure these options in the terminal:
 
