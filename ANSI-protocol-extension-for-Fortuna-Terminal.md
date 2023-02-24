@@ -90,7 +90,7 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps B | Set background color on the background layer |
+| ESC * Ps B | Set background color on the background layer (from the text palette) |
 | ESC * Ps P | Change the palette for layer P1 with the following 48 (0-255) color values |
 | ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 |
 | ESC * Ps M | On layer P1, set the map (P2) and position (P3, P4) |
