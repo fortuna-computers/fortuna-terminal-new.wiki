@@ -71,7 +71,7 @@ These are calls used to setup the state machine sprites and tiles. Sprites and t
 | Sequence   | Action |
 |------------|--------|
 | ESC * Ps t | Create/update tile image P1 with the following 256 colors. |
-| ESC * Ps s | Create/update sprite image P1 with the following 256 colors. |
+| ESC * Ps s | Create/update sprite image P1 with transparency P2 (color 0 transparent = 1) followed byte the 256 pixel colors. |
 | ESC * Ps m | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. |
 
 ## Graphics draw
