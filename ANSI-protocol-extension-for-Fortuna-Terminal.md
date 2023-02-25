@@ -94,7 +94,7 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 | ESC * Ps P | Change the palette for layer P1 with the following 48 (0-255) color values |
 | ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 |
 | ESC * Ps M | On layer P1, set the map (P2) and position (P3, P4) |
-| ESC * Ps S | Configure sprite P1 to use sprite image P2 and have Z-order P3 (lower is superior), visibility (P4=0 invisible), mirrored (P5=0 not mirrored), and in position P6, P7. |
+| ESC * Ps S | Configure sprite P1 to have P2,P3 position, P4 visibility (visible = 1), P5 mirrored (mirrored = 1), P6 Z-order (lower is superior) and use image P7. |
 | ESC * Ps C | Subscribe to receive collisions between sprite P1 and P2. |
 
 Whenever a collision happens between two subscribed sprites, the following notification is sent:
