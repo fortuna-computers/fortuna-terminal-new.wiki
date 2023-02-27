@@ -84,7 +84,8 @@ On the screen, there are these layers available:
 | 1     | Tilemap 1, moveable |
 | 2     | Tilemap 2, moveable |
 | 4     | Sprites |
-| 6     | UI Tilemap, not moveable |
+| 6     | Tilemap 3, moveable |
+| 8     | UI Tilemap, not moveable |
 
 These are the commands to draw graphics. Fortuna terminal is a state machine, so it will keep whatever is configured until configuration is changed. The VSYNC wire can be used to get the best moment to make these changes.
 
