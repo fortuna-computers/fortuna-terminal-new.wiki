@@ -81,11 +81,11 @@ On the screen, there are these layers available:
 | Layer | Description |
 |-------|-------------|
 | 0     | Deep background (only background color) |
-| 1     | Tilemap 1 |
-| 2     | Tilemap 2 |
+| 1     | Tilemap 1 (back scenario) |
+| 2     | Tilemap 2 (obstacles) |
 | 4     | Sprites |
-| 6     | Tilemap 3 |
-| 8     | Tilemap 4 |
+| 6     | Tilemap 3 (front scenario) |
+| 8     | Tilemap 4 (UI) |
 
 These are the commands to draw graphics. Fortuna terminal is a state machine, so it will keep whatever is configured until configuration is changed. The VSYNC wire can be used to get the best moment to make these changes.
 
