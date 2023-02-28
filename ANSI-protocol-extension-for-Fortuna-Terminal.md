@@ -66,7 +66,7 @@ The terminal is in text mode (80 columns) by default. For displaying graphics an
 
 ## Graphics setup
 
-These are calls used to setup the state machine sprites and tiles. Sprites and tiles are 16x16. There can be 512 different sprites images, and 512 different tiles images. At most 128 sprites can be in the screen at the same time. The tiles can be used to make up maps - there can be 64 maps with a maximum of 512x512 tiles.
+These are calls used to setup the state machine sprites and tiles. Sprites and tiles are 16x16. There can be 1024 different images. At most 128 sprites can be in the screen at the same time. The tiles can be used to make up maps - there can be 64 maps with a maximum of 512x512 tiles.
 
 | Sequence   | Action |
 |------------|--------|
