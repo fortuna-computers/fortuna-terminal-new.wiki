@@ -70,8 +70,7 @@ These are calls used to setup the state machine sprites and tiles. Sprites and t
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps t | Create/update tile image P1 with the following 256 colors. |
-| ESC * Ps s | Create/update sprite image P1 with transparent color P2 followed byte the 256 pixel colors. |
+| ESC * Ps i | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. |
 | ESC * Ps m | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. |
 
 ## Graphics draw
@@ -92,7 +91,7 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 | Sequence   | Action |
 |------------|--------|
 | ESC * Ps B | Set background color on the background layer (from the text palette) |
-| ESC * Ps P | Change the palette for layer P1 with the following 48 (0-255) color values |
+| ESC * Ps P | Change the palette with the following 48 (0-255) color values. Needs to be done before images are uploaded. |
 | ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 |
 | ESC * Ps M | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
 | ESC * Ps S | Configure sprite P1 to have P2,P3 position, P4 visibility (visible = 1), P5 mirrored (mirrored = 1), P6 Z-order (lower is superior) and use image P7. |
