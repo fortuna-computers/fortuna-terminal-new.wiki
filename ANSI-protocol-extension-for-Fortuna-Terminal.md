@@ -94,7 +94,7 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 | ESC * Ps P | Change the palette with the following 48 (0-255) color values. Needs to be done before images are uploaded. |
 | ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 |
 | ESC * Ps M | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
-| ESC * Ps S | Configure sprite P1 to have P2,P3 position, P4 visibility (visible = 1), P5 mirrored (mirrored = 1), P6 Z-order (lower is superior) and use image P7. |
+| ESC * Ps S | Configure sprite P1 to have P2,P3 position, P4 visibility (visible = 1), P5 and P6 mirrored H, V (mirrored = 1), P7 Z-order (lower is superior) and use image P8. |
 
 ## Sprite collisions
 
