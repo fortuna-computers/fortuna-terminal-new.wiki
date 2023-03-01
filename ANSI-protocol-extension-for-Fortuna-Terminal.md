@@ -1,9 +1,18 @@
 # Configuration
 
+These options configure or get information about Fortuna Terminal.
+
 | Sequence   | Action         |
 |------------|----------------|
 | ESC * r    | Reset terminal (clear screen and put it back in original state) |
-| ESC * x    | Reset computer (pull RESET line low) |
+| ESC * x    | Reset computer (pull RESET line low) |\
+| ESC * v    | Ask for the Fortuna Terminal version. |
+
+The following responses can be sent from these requests:
+
+| Sequence   | Action |
+|------------|--------|
+| ESC # Ps v | Report the Fortuna Terminal version. |
 
 # Mouse input
 
