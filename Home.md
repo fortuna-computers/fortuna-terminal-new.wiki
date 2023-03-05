@@ -5,7 +5,7 @@ Fortuna-Terminal supports the ANSI protocol (for text and keyboard) with it's ow
  - This is the [list of escape codes supported](https://github.com/deadpixi/libtmt#supported-input-and-escape-sequences) for text.
  - This is the [list of escape codes supported](https://github.com/andrenho/fortuna-terminal/wiki/ANSI-protocol-extension-for-Fortuna-Terminal) as an extension for graphics and audio.
 
-The following communication modes are supported:
+The following [communication modes](https://github.com/andrenho/fortuna-terminal/wiki/Communication-modes) are supported:
 
 - **UART** - connects via a pair of TX/RX wires.
 - **I²C** - connects via a pair of SCA/SDL wires. The terminal always acts as a master.
