@@ -1,10 +1,14 @@
 ## UART
 
-connects via a pair of TX/RX wires.
+This is the simplest communication mode. It connects the terminal to the computer via a pair of TX/RX wires. Options such speed or parity can be set on the terminal. The speed can be up to 1 Mbps (1000000 bps).
 
 ## SPI
 
-connects via MOSI/MISO/SCK/CS wires. The terminal always acts as a master.
+Connects via MOSI/MISO/SCK/CS wires.
+
+The terminal always acts as a master. This means that the computer needs to store the data to be sent in a buffer, and be ready to send at the terminal request. For any byte sent by the terminal, the computer can put send its buffer back. When there's nothing to be sent in the buffer, the computer can send `0xff`.
+
+The underlying SPI connection used by the terminal host SPI is `/dev/spidev0.1`.
 
 ## I²C
 
