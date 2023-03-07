@@ -17,5 +17,6 @@ The following [communication modes](https://github.com/andrenho/fortuna-terminal
 
 # Application architecture
 
-![fortuna-terminal (3)](https://user-images.githubusercontent.com/84652/219373812-1262ffef-f7ba-4b20-a46d-bd43074b12ac.png)
+![fortuna-terminal (4)](https://user-images.githubusercontent.com/84652/223445921-312f0133-4cf4-4a7e-8159-ba63371b6b99.png)
+
 
