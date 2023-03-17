@@ -18,7 +18,7 @@ Connects via a pair of SCA/SDL wires.
 
 The terminal always acts as a master. This means that the computer needs to store the data to be sent in a buffer, and be ready to send at the terminal request.
 
-The process starts with the terminal all of it's buffer, finalized by a STOP condition. After that, the terminal opens the connection once again, and the computer sends first the size and then the whole buffer. This ends the conversation.
+The process starts with the terminal all of it's buffer, finalized by a STOP condition. After that, the terminal opens the connection once again, and the computer sends first the size (16-bits) and then the whole buffer. This ends the conversation.
 
 The communication is started by the terminal at every VSYNC.
 
