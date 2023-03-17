@@ -6,13 +6,21 @@ This is the simplest communication mode. It connects the terminal to the compute
 
 Connects via MOSI/MISO/SCK/CS wires.
 
-The terminal always acts as a master. This means that the computer needs to store the data to be sent in a buffer, and be ready to send at the terminal request. For any byte sent by the terminal, the computer can put send its buffer back. When there's nothing to be sent in the buffer, the computer can send `0xff`.
+The terminal always acts as a master. This means that the computer needs to store the data to be sent in a buffer, and be ready to send at the terminal request. 
 
-The underlying SPI connection used by the terminal host SPI is `/dev/spidev0.1`.
+The process starts with the terminal sending its own buffer. During this exchange, the computer can also send its buffer. Anyone that finishes sending their buffer can keep sending `0xff` until the other has also finished. The communication only ends when both are sending `0xff`.
+
+The communication is started by the terminal at every VSYNC.
 
 ## I²C
 
-connects via a pair of SCA/SDL wires. The terminal always acts as a master.
+Connects via a pair of SCA/SDL wires.
+
+The terminal always acts as a master. This means that the computer needs to store the data to be sent in a buffer, and be ready to send at the terminal request.
+
+The process starts with the terminal all of it's buffer, finalized by a STOP condition. After that, the terminal opens the connection once again, and the computer sends its whole buffer. This ends the conversation.
+
+The communication is started by the terminal at every VSYNC.
 
 ## TCP/IP
 
