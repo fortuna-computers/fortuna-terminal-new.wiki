@@ -13,7 +13,7 @@ The following [communication modes](https://github.com/andrenho/fortuna-terminal
 - **TCP/IP** - allows other computers to connect remotely. Supports communication via Wi-Fi.
 - **Pipes** - allows for communication within the same computer.
 - **PTY** - opens a connection to the Linux terminal underneath.
-- *Echo* - it'll just reply the events that it receives. Used for debugging.
+- **Echo** - it'll just reply the events that it receives. Used for debugging.
 
 # Application architecture
 
