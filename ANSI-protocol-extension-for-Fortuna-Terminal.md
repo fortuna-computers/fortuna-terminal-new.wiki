@@ -8,11 +8,11 @@ Longer commands that have a lot of repetition, such as sprite creation, can bene
 
 These options configure or get information about Fortuna Terminal.
 
-| Sequence   | Action         |
-|------------|----------------|
-| ESC * r    | Reset terminal (clear screen and put it back in original state) |
-| ESC * x    | Reset computer (pull RESET line low) |\
-| ESC * v    | Ask for the Fortuna Terminal version. |
+| Sequence   | Action         | Script |
+|------------|----------------|--------|
+| ESC * r    | Reset terminal (clear screen and put it back in original state) | `reset-terminal` |
+| ESC * x    | Reset computer (pull RESET line low) | `reset-computer` |
+| ESC * v    | Ask for the Fortuna Terminal version. ||
 
 The following responses can be sent from these requests:
 
@@ -32,10 +32,10 @@ Mouse input is reported by the terminal with the following escape code sequences
 
 The computer can configure these options in the terminal:
 
-| Sequence   | Action |
-|------------|--------|
-| ESC * Ps m | Enable (P1 = 1) or disable (0) mouse. Mouse is disabled by default. |
-| ESC * Ps n | Enable (P1 = 1) or disable (0) reporting of mouse movements. Disabled by default. |
+| Sequence   | Action | Script |
+|------------|--------|--------|
+| ESC * Ps m | Enable (P1 = 1) or disable (0) mouse. Mouse is disabled by default. | `mouse P1` |
+| ESC * Ps n | Enable (P1 = 1) or disable (0) reporting of mouse movements. Disabled by default. | `mouse-move P1` |
 
 
 # Joystick input
