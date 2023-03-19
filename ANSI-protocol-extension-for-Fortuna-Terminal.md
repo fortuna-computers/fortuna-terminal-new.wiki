@@ -70,7 +70,7 @@ The computer can configure these options in the terminal:
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps j | Enable (P1 = 1) or disable (0) joystick emulation via keyboard. |
+| ESC * Ps j | Enable (P1 = 1) or disable (0) joystick emulation via keyboard. | `joystick-emulation P1` |
 
 
 # Graphics
@@ -79,7 +79,7 @@ The terminal is in text mode (80 columns) by default. For displaying graphics an
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps g | Enable (P1 = 1) or disable (0) graphics mode. |
+| ESC * Ps g | Enable (P1 = 1) or disable (0) graphics mode. | `graphics` or `text` |
 
 ## Graphics setup
 
@@ -87,8 +87,8 @@ These are calls used to setup the state machine sprites and tiles. Sprites and t
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps i | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. |
-| ESC * Ps t | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. |
+| ESC * Ps i | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. | `image P2 P1... filename.png` (generate multiple images from a single PNG) |
+| ESC * Ps t | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. | `map Ps...` |
 
 ## Graphics draw
 
@@ -107,17 +107,17 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps B | Set background color on the background layer |
-| ESC * Ps P | Change the palette with the following 48 (0-255) color values. Needs to be done before images are uploaded. |
-| ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 |
-| ESC * Ps M | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
-| ESC * Ps S | Configure sprite P1 to have P2,P3 position, P4 visibility (visible = 1), P5 and P6 mirrored H, V (mirrored = 1), P7 Z-order (lower is superior) and use image P8. |
+| ESC * Ps B | Set background color on the background layer | `bg-color P1` |
+| ESC * Ps P | Change the palette for layer P1 with the following 48 (0-255) color values. Needs to be done before images are uploaded. | `palette P1 Ps...` |
+| ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 | `layer-enabled P1 P2` |
+| ESC * Ps M | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) | `map-pos P1 P2 P3 P4` |
+| ESC * Ps S | Configure sprite P1 to have P2,P3 position, P4 visibility (visible = 1), P5 and P6 mirrored H, V (mirrored = 1), P7 Z-order (lower is superior) and use image P8. | `sprite Ps...` |
 
 ## Sprite collisions
 
 | Sequence   | Action |
 |------------|--------|
-| ESC * Ps C | Subscribe to receive collisions between sprite P1 and P2. |
+| ESC * Ps C | Subscribe to receive collisions between sprite P1 and P2. | `subscribe-collisions P1 P2` |
 | ESC * Ps U | Unsubscribe to not receive collisions between sprite P1 and P2. |
 | ESC * Ps X | Remove all collision subscriptions. |
 
