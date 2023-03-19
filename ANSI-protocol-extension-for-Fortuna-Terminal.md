@@ -131,7 +131,3 @@ Whenever a collision happens between two subscribed sprites, the following notif
 ## Audio setup
 
 ## Audio playing
-
-# Alternative binary format
-
-The alternative binary format is a binary format of the protocol. It is not directly supported by the terminal, but it can be translated using the client library. See [Alternative binary format](https://github.com/andrenho/fortuna-terminal/wiki/Alternative-binary-format).
