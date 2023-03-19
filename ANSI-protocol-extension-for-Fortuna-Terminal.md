@@ -4,6 +4,8 @@ All sequences start with **ESC \***, are followed by a sequence of numbers (Ps) 
 
 Longer commands that have a lot of repetition, such as sprite creation, can benefit from using compression. Repetitions can be replaced by the following format: `$[repetitions],[value]`. So a command such as `ESC*0;0;0;0;0;0;4s` becomes `ESC*$7,0;4s`.
 
+The tables below also include the equivalent command that can be used in the scripting language. The script can be compiled into a sequence of escape sequences for an initial load.
+
 # Configuration
 
 These options configure or get information about Fortuna Terminal.
