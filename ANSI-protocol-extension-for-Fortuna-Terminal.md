@@ -20,6 +20,15 @@ The following responses can be sent from these requests:
 |------------|--------|
 | ESC # Ps v | Report the Fortuna Terminal version. |
 
+# Text
+
+Most of the text commands are described (in tmt documentation)[https://github.com/deadpixi/libtmt#supported-input-and-escape-sequences] and are default for all terminals. These are a few additional commands supported by Fortuna:
+
+| Sequence   | Action |
+|------------|--------|
+| ESC * Ps f | Set text foreground color |
+| ESC * Ps b | Set text background color |
+
 # Mouse input
 
 Mouse input is reported by the terminal with the following escape code sequences:"
