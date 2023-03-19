@@ -1,3 +1,9 @@
+# Information
+
+All sequences start with **ESC \***, are followed by a sequence of numbers (Ps) and then end with a letter. Responses are the same, but start with **ESC #**.
+
+Longer commands that have a lot of repetition, such as sprite creation, can benefit from using compression. So a command such as `ESC * 0;0;0;0;0;0;4 s` becomes `ESC * $7,0;4 s`.
+
 # Configuration
 
 These options configure or get information about Fortuna Terminal.
