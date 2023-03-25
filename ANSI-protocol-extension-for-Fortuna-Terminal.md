@@ -12,8 +12,8 @@ These options configure or get information about Fortuna Terminal.
 
 | Sequence   | Action         | Script |
 |------------|----------------|--------|
-| ESC * r    | Reset terminal (clear screen and put it back in original state) | `reset-terminal` |
-| ESC * x    | Reset computer (pull RESET line low) | `reset-computer` |
+| ESC * r    | Reset terminal (clear screen and put it back in original state) | `reset_terminal()` |
+| ESC * x    | Reset computer (pull RESET line low) | `reset_computer()` |
 | ESC * v    | Ask for the Fortuna Terminal version. ||
 
 The following responses can be sent from these requests:
@@ -36,8 +36,8 @@ The computer can configure these options in the terminal:
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps m | Enable (P1 = 1) or disable (0) mouse. Mouse is disabled by default. | `mouse P1` |
-| ESC * Ps n | Enable (P1 = 1) or disable (0) reporting of mouse movements. Disabled by default. | `mouse-move P1` |
+| ESC * Ps m | Enable (P1 = 1) or disable (0) mouse. Mouse is disabled by default. | `mouse_enable(enable)` |
+| ESC * Ps n | Enable (P1 = 1) or disable (0) reporting of mouse movements. Disabled by default. | `mouse_enable_moves(enable)` |
 
 
 # Joystick input
@@ -70,7 +70,7 @@ The computer can configure these options in the terminal:
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps j | Enable (P1 = 1) or disable (0) joystick emulation via keyboard. | `joystick-emulation P1` |
+| ESC * Ps j | Enable (P1 = 1) or disable (0) joystick emulation via keyboard. | `joystick_emulation(enable)` |
 
 
 # Graphics
@@ -79,7 +79,7 @@ The terminal is in text mode (80 columns) by default. For displaying graphics an
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps g | Enable (P1 = 1) or disable (0) graphics mode. | `graphics` to enable graphics |
+| ESC * Ps g | Enable (P1 = 1) or disable (0) graphics mode. | `graphics()` to enable graphics |
 
 ## Graphics setup
 
@@ -87,9 +87,9 @@ These are calls used to setup the state machine sprites and tiles. Sprites and t
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps P | Change the palette for layer P1 with the following 48 (0-255) color values. Needs to be done before images are uploaded. | `palette P1 Ps...` |
-| ESC * Ps i | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. | `image P2 P1... filename.png` (generate multiple images from a single PNG) |
-| ESC * Ps t | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. | `map Ps...` |
+| ESC * Ps P | Change the palette for layer P1 with the following 48 (0-255) color values. Needs to be done before images are uploaded. | `palette(layer, { palette })` |
+| ESC * Ps i | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. | `image("filename.png")` (generate multiple images from a single PNG) |
+| ESC * Ps t | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. | `map(map_n, width, height, { indexes })` |
 
 ## Graphics draw
 
@@ -108,16 +108,16 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps B | Set background color on the background layer | `bg-color P1` |
-| ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 | `layer-enabled P1 P2` |
-| ESC * Ps M | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) | `map-pos P1 P2 P3 P4` |
-| ESC * Ps S | Configure sprite P1 to have P2,P3 position, P4 visibility (visible = 1), P5 and P6 mirrored H, V (mirrored = 1), P7 Z-order (lower is superior) and use image P8. | `sprite Ps...` |
+| ESC * Ps B | Set background color on the background layer | `bg_color(color)` |
+| ESC * Ps L | Enable (P1 = 1) or disable (0) layer P2 | `layer_enabled(layer, enable)` |
+| ESC * Ps M | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) | `map_pos(layer, map, pos_x, pos_y)` |
+| ESC * Ps S | Configure sprite P1 to have P2,P3 position, P4 visibility (visible = 1), P5 and P6 mirrored H, V (mirrored = 1), P7 Z-order (lower is superior) and use image P8. | `sprite(sprite_n, pos_x, pos_y, visible, mirrored_h, mirrored_v, z_order, image_index)` (all parameters optional) |
 
 ## Sprite collisions
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps C | Subscribe to receive collisions between sprite P1 and P2. | `subscribe-collisions P1 P2` |
+| ESC * Ps C | Subscribe to receive collisions between sprite P1 and P2. | `subscribe_collisions(sprite_a, sprite_b)` |
 | ESC * Ps U | Unsubscribe to not receive collisions between sprite P1 and P2. |
 | ESC * Ps X | Remove all collision subscriptions. |
 
