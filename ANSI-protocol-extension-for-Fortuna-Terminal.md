@@ -14,7 +14,7 @@ These options configure or get information about Fortuna Terminal.
 |------------|----------------|
 | ESC * r    | Reset terminal (clear screen and put it back in original state) |
 | ESC * x    | Reset computer (pull RESET line low) |
-| ESC * V    | Enable VSYNC signal |
+| ESC * Ps V | Enable (1) or disable (0) VSYNC signal |
 | ESC * v    | Ask for the Fortuna Terminal version. |
 
 The following responses can be sent from these requests:
