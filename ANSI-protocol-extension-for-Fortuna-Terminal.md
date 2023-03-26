@@ -10,12 +10,12 @@ The tables below also include the equivalent command that can be used in the scr
 
 These options configure or get information about Fortuna Terminal.
 
-| Sequence   | Action         | Script |
-|------------|----------------|--------|
-| ESC * r    | Reset terminal (clear screen and put it back in original state) | `reset_terminal()` |
-| ESC * x    | Reset computer (pull RESET line low) | `reset_computer()` |
-| ESC * V    | Enable VSYNC signal ||
-| ESC * v    | Ask for the Fortuna Terminal version. ||
+| Sequence   | Action         |
+|------------|----------------|
+| ESC * r    | Reset terminal (clear screen and put it back in original state) |
+| ESC * x    | Reset computer (pull RESET line low) |
+| ESC * V    | Enable VSYNC signal |
+| ESC * v    | Ask for the Fortuna Terminal version. |
 
 The following responses can be sent from these requests:
 
