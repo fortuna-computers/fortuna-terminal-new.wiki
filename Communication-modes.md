@@ -24,11 +24,13 @@ The communication is started by the terminal at every VSYNC.
 
 ## TCP/IP
 
-Allows other computers to connect remotely. Supports communication via Wi-Fi.
+Allows other computers to connect to the terminal remotely. Supports communication via Wi-Fi. The terminal acts as a server, and only one client can connect to the terminal each time.
+
+When the VSYNC signal is enabled (`ESC * V`), the terminal will send a byte `0xfe` at every VSYNC.
 
 ## Pipes
 
-Allows for communication within the same computer.
+Allows for communication within the same computer using stdin and stdout. When the VSYNC signal is enabled (`ESC * V`), the terminal will send a byte `0xfe` at every VSYNC.
 
 ## PTY
 
@@ -36,4 +38,4 @@ PTY - opens a connection to the Linux terminal underneath.
 
 ## Echo
 
-Echo - it'll just reply the events that it receives. Used for debugging.
+Echo - it'll just reply the events that it receives. Used for debugging and for sanity checking.
