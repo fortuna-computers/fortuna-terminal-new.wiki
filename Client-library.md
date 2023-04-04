@@ -33,4 +33,16 @@ int main()
 
 This list with all library functions can be found in the header file: [ftclient.h](https://github.com/andrenho/fortuna-terminal/blob/master/client-lib/ftclient.h).
 
-To compile the example above, just compile the file along with [ftclient.c](https://github.com/andrenho/fortuna-terminal/blob/master/client-lib/ftclient.c).
+To compile the example above, just compile the file along with [ftclient.c](https://github.com/andrenho/fortuna-terminal/blob/master/client-lib/ftclient.c). No additional libraries are required.
+
+## PNG support
+
+If PNG support is desired, the file [ftclient-png.c](https://github.com/andrenho/fortuna-terminal/blob/master/client-lib/ftclient-png.c) can be included in the compilation. This will provide the programmer with the ability to upload images to the terminal by loading them from a PNG file.
+
+```c
+int ft_image_load(FTClient* ft, const char* filename, char* error, size_t err_sz);
+```
+
+Since each image needs to be 16x16, the PNG image must be a multiple of 16x16. The library will generate all images required by reading the PNG, first horizontally and then vertically.
+
+The [libpng library](http://www.libpng.org/pub/png/libpng.html) must be included in the compilation (usually by adding `-lpng`).
