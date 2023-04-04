@@ -31,4 +31,6 @@ int main()
 }
 ```
 
-This list with all library functions can be found here: https://github.com/andrenho/fortuna-terminal/blob/master/client-lib/ftclient.h
+This list with all library functions can be found in the header file: [ftclient.h](https://github.com/andrenho/fortuna-terminal/blob/master/client-lib/ftclient.h).
+
+To compile the example above, just compile the file along with [ftclient.c](https://github.com/andrenho/fortuna-terminal/blob/master/client-lib/ftclient.c).
