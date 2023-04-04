@@ -4,6 +4,7 @@ Fortuna-Terminal supports the ANSI protocol (for text and keyboard) with it's ow
 
  - This is the [list of escape codes supported](https://github.com/deadpixi/libtmt#supported-input-and-escape-sequences) for text.
  - This is the [list of escape codes supported](https://github.com/andrenho/fortuna-terminal/wiki/ANSI-protocol-extension-for-Fortuna-Terminal) as an extension for graphics and audio.
+ - A [client library](https://github.com/andrenho/fortuna-terminal/wiki/Client-library) is available with bindings for C and Lua.
 
 The following [communication modes](https://github.com/andrenho/fortuna-terminal/wiki/Communication-modes) are supported:
 
