@@ -61,7 +61,7 @@ In this case, the file [ftclient-tcpip.c](https://github.com/andrenho/fortuna-te
 
 # Lua bindings
 
-Lua bindings for the client library are available in the directory [client-lib/lua-bindings](https://github.com/andrenho/fortuna-terminal/tree/master/client-lib/lua-bindings).
+[Lua](https://www.lua.org/) bindings for the client library are available in the directory [client-lib/lua-bindings](https://github.com/andrenho/fortuna-terminal/tree/master/client-lib/lua-bindings).
 
 The lua bindings already include PNG and TCP/IP support. They are also useful for generating pre-made text files that can be sent to the terminal.
 
