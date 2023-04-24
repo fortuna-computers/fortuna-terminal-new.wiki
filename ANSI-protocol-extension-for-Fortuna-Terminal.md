@@ -28,7 +28,7 @@ The following responses can be sent from these requests:
 
 | Sequence   | Action |
 |------------|--------|
-| `05 VV VV VV` | Report the Fortuna Terminal version (major, minor, patch) |
+| `05 P1 P2 P3` | Report the Fortuna Terminal version (major, minor, patch) |
 
 # Mouse input
 
@@ -36,9 +36,9 @@ Mouse input is reported by the terminal with the following escape code sequences
 
 | Sequence   | Action |
 |------------|--------|
-| `01 VV VV` | Mouse button P1 was pressed in position P2 (X) and P3 (Y). |
-| `02 VV VV` | Mouse button P1 was released in position P2 (X) and P3 (Y). |
-| `03 VV VV VV` | Mouse was moved to position P2 (X) and P3 (Y) while pressing button P1. Only when reporting of mouse moves is enabled. |
+| `01 P1 P2 P3` | Mouse button P1 was pressed in position P2 (X) and P3 (Y). |
+| `02 P1 P2 P3` | Mouse button P1 was released in position P2 (X) and P3 (Y). |
+| `03 P1 P2 P3` | Mouse was moved to position P2 (X) and P3 (Y) while pressing button P1. Only when reporting of mouse moves is enabled. |
 
 The computer can configure these options in the terminal:
 
@@ -71,14 +71,14 @@ Whenever the joystick state changes, the following update is sent:
 
 | Sequence   | Action |
 |------------|--------|
-| ESC # Ps J | A joystick button press happened. P1 is the joystick number (starting at 1), P2 is the button. |
-| ESC # Ps K | A joystick button release happened. P1 is the joystick number (starting at 1), P2 is the button. |
+| `0A P1 P2` | A joystick button press happened. P1 is the joystick number (starting at 1), P2 is the button. |
+| `0B P1 P2` | A joystick button release happened. P1 is the joystick number (starting at 1), P2 is the button. |
 
 The computer can configure these options in the terminal:
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps j | Enable (P1 = 1) or disable (0) joystick emulation via keyboard. | `joystick_emulation(enable)` |
+| `0C`\`0D` | Enable (`0C`) or disable (`0D`) joystick emulation via keyboard. |
 
 
 # Graphics
