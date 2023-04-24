@@ -1,5 +1,10 @@
 # Information
 
+When the terminal receives the sequence `FD 03`, it enters **graphics mode**. This is a binary protocol that allows the management of graphics, audio and input devices.
+
+---
+
+
 All sequences start with **ESC \***, are followed by a sequence of numbers (Ps) and then end with a letter. Responses are the same, but start with **ESC #**.
 
 Longer commands that have a lot of repetition, such as sprite creation, can benefit from using compression. Repetitions can be replaced by the following format: `$[repetitions],[value]`. So a command such as `ESC*0;0;0;0;0;0;4s` becomes `ESC*$7,0;4s`.
