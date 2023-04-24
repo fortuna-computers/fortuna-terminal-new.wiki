@@ -2,6 +2,12 @@
 
 When the terminal receives the sequence `FD 03`, it enters **graphics mode**. This is a binary protocol that allows the management of graphics, audio and input devices.
 
+The data format is this:
+
+* Command is always a 0-255 byte.
+* If an integer is between 0 and 127, one byte is sent, and the MSB of that byte is `0`.
+* If an integer is < 0 or > 127, then the MSB of the first (higher byte) is sent with the MSB as `1`, and the second byte is sent in full.
+
 ---
 
 
