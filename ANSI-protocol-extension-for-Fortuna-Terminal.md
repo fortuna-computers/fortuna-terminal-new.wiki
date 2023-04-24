@@ -78,7 +78,7 @@ The computer can configure these options in the terminal:
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| `0C`\`0D` | Enable (`0C`) or disable (`0D`) joystick emulation via keyboard. |
+| `0C`/`0D` | Enable (`0C`) or disable (`0D`) joystick emulation via keyboard. |
 
 
 # Graphics
@@ -87,7 +87,7 @@ The terminal is in text mode (80 columns) by default. For displaying graphics an
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps g | Enable (P1 = 1) or disable (0) graphics mode. | `graphics()` to enable graphics |
+| `0E`       | Disable (0) graphics mode. |
 
 ## Graphics setup
 
@@ -95,9 +95,9 @@ These are calls used to setup the state machine sprites and tiles. Sprites and t
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps P | Change the palette for layer P1 with the following 48 (0-255) color values. Needs to be done before images are uploaded. | `palette(layer, { palette })` |
-| ESC * Ps i | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. | `image("filename.png")` (generate multiple images from a single PNG) |
-| ESC * Ps t | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. | `map(map_n, width, height, { indexes })` |
+| `0F VV VV VV VV` | Change the palette index P1 with the color values (R: P2, G: P3, B: P4). Needs to be done before images are uploaded. |
+| `10 VV VV [VV * 256]` | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. |
+| `11 VV VV VV [VV * w*h]` | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. |
 
 ## Graphics draw
 
