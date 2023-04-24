@@ -36,16 +36,16 @@ Mouse input is reported by the terminal with the following escape code sequences
 
 | Sequence   | Action |
 |------------|--------|
-| ESC # Ps B | Mouse button P1 was pressed in position P2 (X) and P3 (Y). |
-| ESC # Ps R | Mouse button P1 was released in position P2 (X) and P3 (Y). |
-| ESC # Ps M | Mouse was moved to position P2 (X) and P3 (Y) while pressing button P1. Only when reporting of mouse moves is enabled. |
+| `01 VV VV` | Mouse button P1 was pressed in position P2 (X) and P3 (Y). |
+| `02 VV VV` | Mouse button P1 was released in position P2 (X) and P3 (Y). |
+| `03 VV VV VV` | Mouse was moved to position P2 (X) and P3 (Y) while pressing button P1. Only when reporting of mouse moves is enabled. |
 
 The computer can configure these options in the terminal:
 
 | Sequence   | Action | Script |
 |------------|--------|--------|
-| ESC * Ps m | Enable (P1 = 1) or disable (0) mouse. Mouse is disabled by default. | `mouse_enable(enable)` |
-| ESC * Ps n | Enable (P1 = 1) or disable (0) reporting of mouse movements. Disabled by default. | `mouse_enable_moves(enable)` |
+| `06`/`07`  | Enable (`06`) or disable (`07`) mouse. Mouse is disabled by default. |
+| `08`/`09`  | Enable (`08`) or disable (`09`) reporting of mouse movements. Disabled by default. |
 
 
 # Joystick input
