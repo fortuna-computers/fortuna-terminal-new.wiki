@@ -7,15 +7,11 @@ The data format is this:
 * Command is always a 0-255 byte.
 * If an integer is between 0 and 127, one byte is sent, and the MSB of that byte is `0`.
 * If an integer is < 0 or > 127, then the MSB of the first (higher byte) is sent with the MSB as `1`, and the second byte is sent in full.
+* If the first byte is `0xFF`, this is RLE, and the first byte define how many repetition of the second number.
+
+Some commands require a response. The response itself is asynchronous, and it can come after some time.
 
 ---
-
-
-All sequences start with **ESC \***, are followed by a sequence of numbers (Ps) and then end with a letter. Responses are the same, but start with **ESC #**.
-
-Longer commands that have a lot of repetition, such as sprite creation, can benefit from using compression. Repetitions can be replaced by the following format: `$[repetitions],[value]`. So a command such as `ESC*0;0;0;0;0;0;4s` becomes `ESC*$7,0;4s`.
-
-The tables below also include the equivalent command that can be used in the scripting language. The script can be compiled into a sequence of escape sequences for an initial load.
 
 # Configuration
 
@@ -23,16 +19,16 @@ These options configure or get information about Fortuna Terminal.
 
 | Sequence   | Action         |
 |------------|----------------|
-| ESC * r    | Reset terminal (clear screen and put it back in original state) |
-| ESC * x    | Reset computer (pull RESET line low) |
-| ESC * Ps V | Enable (1) or disable (0) VSYNC signal |
-| ESC * v    | Ask for the Fortuna Terminal version. |
+| `01`       | Reset terminal (clear screen and put it back in original state) |
+| `02`       | Reset computer (pull RESET line low) |
+| `03`/`04`  | Enable (`03`) or disable (`04`) VSYNC signal |
+| `05`       | Ask for the Fortuna Terminal version. |
 
 The following responses can be sent from these requests:
 
 | Sequence   | Action |
 |------------|--------|
-| ESC # Ps v | Report the Fortuna Terminal version. |
+| `05 VV VV VV` | Report the Fortuna Terminal version (major, minor, patch) |
 
 # Mouse input
 
