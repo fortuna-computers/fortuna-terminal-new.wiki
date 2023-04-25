@@ -95,9 +95,9 @@ These are calls used to setup the state machine sprites and tiles. Sprites and t
 
 | Sequence   | Action |
 |------------|--------|
-| `0D VV VV VV VV` | Change the palette index P1 with the color values (R: P2, G: P3, B: P4). Needs to be done before images are uploaded. |
-| `0E VV VV [VV * 256]` | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. |
-| `0F VV VV VV [VV * w*h]` | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. |
+| `0D P1 P2 P3 P4` | Change the palette index P1 with the color values (R: P2, G: P3, B: P4). Needs to be done before images are uploaded. |
+| `0E P1 P2 [VV * 256]` | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. |
+| `0F P1 P2 P3 [VV * w*h]` | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. |
 
 ## Graphics draw
 
@@ -116,36 +116,36 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 
 | Sequence   | Action |
 |------------|--------|
-| `10 VV`    | Set background color on the background layer |
-| `11 VV`/`12 VV` | Enable (`11`) or disable (`12`) layer P2 |
-| `13 VV VV VV VV` | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
+| `10 P1`    | Set background color on the background layer |
+| `11 P1`/`12 P1` | Enable (`11`) or disable (`12`) layer P2 |
+| `13 P1 P2 P3 P4` | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
 
 ### Sprite draw
 
 | Sequence   | Action |
 |------------|--------|
-| `20 VV VV` | Define sprite P1 image (P2) |
-| `21 VV VV VV` | Define sprite P1 position (x: P2, y: P3) |
-| `22 VV` | Define sprite P1 visible |
-| `23 VV` | Define sprite P1 invisible |
-| `24 VV`/`25 VV` | Define sprite P1 mirrored (`24`) or not mirrored (`25`) horizontally |
-| `26 VV`/`27 VV` | Define sprite P1 mirrored (`26`) or not mirrored (`27`) horizontally |
-| `28 VV VV` | Define sprite P1 Z-order |
+| `20 P1 P2` | Define sprite P1 image (P2) |
+| `21 P1 P2 P3` | Define sprite P1 position (x: P2, y: P3) |
+| `22 P1` | Define sprite P1 visible |
+| `23 P1` | Define sprite P1 invisible |
+| `24 P1`/`25 P1` | Define sprite P1 mirrored (`24`) or not mirrored (`25`) horizontally |
+| `26 P1`/`27 P1` | Define sprite P1 mirrored (`26`) or not mirrored (`27`) horizontally |
+| `28 P1 P2` | Define sprite P1 Z-order |
 
 ## Sprite collisions
 
 | Sequence   | Action |
 |------------|--------|
-| `14 VV VV` | Subscribe to receive collisions between sprite P1 and P2. | `subscribe_collisions(sprite_a, sprite_b)` |
-| `15 VV VV` | Unsubscribe to not receive collisions between sprite P1 and P2. |
+| `14 P1 P2` | Subscribe to receive collisions between sprite P1 and P2. | `subscribe_collisions(sprite_a, sprite_b)` |
+| `15 P1 P2` | Unsubscribe to not receive collisions between sprite P1 and P2. |
 | `16`       | Remove all collision subscriptions. |
 
 Whenever a collision happens between two subscribed sprites, the following notification is sent:
 
 | Sequence   | Action |
 |------------|--------|
-| `11` VV VV | A collision happened between sprites P2 and P3. |
-| `12` VV VV | A collision happened between sprites P2 and P3. |
+| `11` P1 P1 | A collision happened between sprites P1 and P2. |
+| `12` P1 P2 | A collision happened between sprites P1 and P2. |
 
 
 # Audio
