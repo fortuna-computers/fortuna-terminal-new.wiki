@@ -139,7 +139,7 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 | Sequence         | Action                                                                 |
 |------------------|------------------------------------------------------------------------|
 | `10 P1`          | Set background color on the background layer                           |
-| `11 P1`/`12 P1`  | Enable (`11`) or disable (`12`) layer P2                               |
+| `11 P1`/`12 P1`  | Enable (`11`) or disable (`12`) layer P1                               |
 | `13 P1 P2 P3 P4` | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
 
 ### Sprite draw
@@ -153,8 +153,7 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 | `24 P1`/`25 P1` | Define sprite P1 mirrored (`24`) or not mirrored (`25`) horizontally |
 | `26 P1`/`27 P1` | Define sprite P1 mirrored (`26`) or not mirrored (`27`) horizontally |
 | `28 P1 P2`      | Define sprite P1 Z-order                                             |
-
-The image position is always related to the layer 16 (foreground tilemap).
+| `29 P1 P2`      | Lock sprite P1 to the position of the layer P2 (use -1 to unlock)    |
 
 ### Text
 
@@ -162,9 +161,9 @@ Text can be written on the screen using the following sequences. The graphics te
 
 | Sequence           | Action                                            |
 |--------------------|---------------------------------------------------|
-| `29 P1 P2 [VV...]` | Write zero terminated string in position P1, P2   |
-| `2A P1 P2`         | Set text color to be background P1, foreground P2 |
-| `2B`               | Clear text of the whole screen                    |
+| `2A P1 P2 [VV...]` | Write zero terminated string in position P1, P2   |
+| `2B P1 P2`         | Set text color to be background P1, foreground P2 |
+| `2C`               | Clear text of the whole screen                    |
 
 ## Sprite collisions
 
