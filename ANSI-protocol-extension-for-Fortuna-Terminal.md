@@ -42,8 +42,8 @@ Mouse input is reported by the terminal with the following escape code sequences
 
 The computer can configure these options in the terminal:
 
-| Sequence   | Action | Script |
-|------------|--------|--------|
+| Sequence   | Action |
+|------------|--------|
 | `06`/`07`  | Enable (`06`) or disable (`07`) mouse. Mouse is disabled by default. |
 | `08`/`09`  | Enable (`08`) or disable (`09`) reporting of mouse movements. Disabled by default. |
 
@@ -76,28 +76,28 @@ Whenever the joystick state changes, the following update is sent:
 
 The computer can configure these options in the terminal:
 
-| Sequence   | Action | Script |
-|------------|--------|--------|
-| `0C`/`0D` | Enable (`0C`) or disable (`0D`) joystick emulation via keyboard. |
+| Sequence   | Action |
+|------------|--------|
+| `0A`/`0B` | Enable (`0A`) or disable (`0B`) joystick emulation via keyboard. |
 
 
 # Graphics
 
 The terminal is in text mode (80 columns) by default. For displaying graphics and using all the extended modes, it need to be swapped to the graphical mode, which supports 40-column text, and a 256x256 graphical canvas.
 
-| Sequence   | Action | Script |
-|------------|--------|--------|
-| `06`       | Disable (0) graphics mode. |
+| Sequence   | Action |
+|------------|--------|
+| `0C`       | Disable (0) graphics mode. |
 
 ## Graphics setup
 
 These are calls used to setup the state machine sprites and tiles. Sprites and tiles are 16x16. There can be 1024 different images. At most 128 sprites can be in the screen at the same time. The tiles can be used to make up maps - there can be 64 maps with a maximum of 512x512 tiles.
 
-| Sequence   | Action | Script |
-|------------|--------|--------|
-| `07 VV VV VV VV` | Change the palette index P1 with the color values (R: P2, G: P3, B: P4). Needs to be done before images are uploaded. |
-| `08 VV VV [VV * 256]` | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. |
-| `09 VV VV VV [VV * w*h]` | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. |
+| Sequence   | Action |
+|------------|--------|
+| `0D VV VV VV VV` | Change the palette index P1 with the color values (R: P2, G: P3, B: P4). Needs to be done before images are uploaded. |
+| `0E VV VV [VV * 256]` | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors. |
+| `0F VV VV VV [VV * w*h]` | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. |
 
 ## Graphics draw
 
@@ -114,27 +114,38 @@ On the screen, there are these layers available:
 
 These are the commands to draw graphics. Fortuna terminal is a state machine, so it will keep whatever is configured until configuration is changed. The VSYNC wire can be used to get the best moment to make these changes.
 
-| Sequence   | Action | Script |
-|------------|--------|--------|
-| `0A VV`    | Set background color on the background layer |
-| `0B VV`/`14 VV` | Enable (`13`) or disable (`14`) layer P2 |
-| `0C VV VV VV VV` | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
-| ESC * Ps S | Configure sprite P1 to have P2,P3 position, P4 visibility (visible = 1), P5 and P6 mirrored H, V (mirrored = 1), P7 Z-order (lower is superior) and use image P8. | `sprite(sprite_n, pos_x, pos_y, visible, mirrored_h, mirrored_v, z_order, image_index)` (all parameters optional) |
+| Sequence   | Action |
+|------------|--------|
+| `10 VV`    | Set background color on the background layer |
+| `11 VV`/`12 VV` | Enable (`11`) or disable (`12`) layer P2 |
+| `13 VV VV VV VV` | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
+
+### Sprite draw
+
+| Sequence   | Action |
+|------------|--------|
+| `20 VV VV` | Define sprite P1 image (P2) |
+| `21 VV VV VV` | Define sprite P1 position (x: P2, y: P3) |
+| `22 VV` | Define sprite P1 visible |
+| `23 VV` | Define sprite P1 invisible |
+| `24 VV`/`25 VV` | Define sprite P1 mirrored (`24`) or not mirrored (`25`) horizontally |
+| `26 VV`/`27 VV` | Define sprite P1 mirrored (`26`) or not mirrored (`27`) horizontally |
+| `28 VV VV` | Define sprite P1 Z-order |
 
 ## Sprite collisions
 
-| Sequence   | Action | Script |
-|------------|--------|--------|
-| `0D VV VV` | Subscribe to receive collisions between sprite P1 and P2. | `subscribe_collisions(sprite_a, sprite_b)` |
-| `0E VV VV` | Unsubscribe to not receive collisions between sprite P1 and P2. |
-| `0F`       | Remove all collision subscriptions. |
+| Sequence   | Action |
+|------------|--------|
+| `14 VV VV` | Subscribe to receive collisions between sprite P1 and P2. | `subscribe_collisions(sprite_a, sprite_b)` |
+| `15 VV VV` | Unsubscribe to not receive collisions between sprite P1 and P2. |
+| `16`       | Remove all collision subscriptions. |
 
 Whenever a collision happens between two subscribed sprites, the following notification is sent:
 
 | Sequence   | Action |
 |------------|--------|
-| `0C` VV VV | A collision happened between sprites P2 and P3. |
-| `0D` VV VV | A collision happened between sprites P2 and P3. |
+| `11` VV VV | A collision happened between sprites P2 and P3. |
+| `12` VV VV | A collision happened between sprites P2 and P3. |
 
 
 # Audio
