@@ -1,15 +1,14 @@
 # Information
 
-When the terminal receives the sequence `FD 03`, it enters **graphics mode**. This is a binary protocol that allows the management of graphics, audio and input devices.
+When the terminal receives the byte `FD`, it enters **graphics mode**. This is a binary protocol that allows the management of graphics, audio and input devices.
 
 Moving from text mode to graphics mode and vice-versa can take up to 1 second. It's recommended that after sending the command, the communication is flushed and the client waits before sending more data.
 
-The data format is this:
+When operating in graphics mode, the integers are sent in using this compression scheme.
 
-* Command is always a 0-255 byte.
-* If an integer is between 0 and 127, one byte is sent, and the MSB of that byte is `0`.
-* If an integer is < 0 or > 127, then the MSB of the first (higher byte) is sent with the MSB as `1`, and the second byte is sent in full.
-* If the first byte is `0xFF`, this is RLE, and the first byte define how many repetition of the second number. The terminal never sends RLE data, but it can receive from the computer.
+![image](https://user-images.githubusercontent.com/84652/235328233-80359f21-666e-483a-9bf6-593b94129b12.png)
+
+Any value must be between -16127 and 16383.
 
 Some commands require a response. The response itself is asynchronous, and it can come after some time.
 
