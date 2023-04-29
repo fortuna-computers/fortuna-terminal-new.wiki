@@ -9,7 +9,7 @@ The data format is this:
 * Command is always a 0-255 byte.
 * If an integer is between 0 and 127, one byte is sent, and the MSB of that byte is `0`.
 * If an integer is < 0 or > 127, then the MSB of the first (higher byte) is sent with the MSB as `1`, and the second byte is sent in full.
-* If the first byte is `0xFF`, this is RLE, and the first byte define how many repetition of the second number.
+* If the first byte is `0xFF`, this is RLE, and the first byte define how many repetition of the second number. The terminal never sends RLE data, but it can receive from the computer.
 
 Some commands require a response. The response itself is asynchronous, and it can come after some time.
 
