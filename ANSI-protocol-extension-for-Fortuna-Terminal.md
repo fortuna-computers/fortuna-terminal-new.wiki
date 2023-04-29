@@ -8,7 +8,7 @@ When operating in graphics mode, the integers are sent in using this compression
 
 ![image](https://user-images.githubusercontent.com/84652/235328332-d03e3070-c809-46ef-99fa-0e2cfaaf7155.png)
 
-Any value must be between -16127 and 16383.
+Any value must be between -16127 and 16383. The terminal itself never sends data in RLE format, but it can accept from the computer.
 
 Some commands require a response. The response itself is asynchronous, and it can come after some time.
 
