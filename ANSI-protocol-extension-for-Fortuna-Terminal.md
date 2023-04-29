@@ -6,7 +6,7 @@ Moving from text mode to graphics mode and vice-versa can take up to 1 second. I
 
 When operating in graphics mode, the integers are sent in using this compression scheme.
 
-![image](https://user-images.githubusercontent.com/84652/235328233-80359f21-666e-483a-9bf6-593b94129b12.png)
+![image](https://user-images.githubusercontent.com/84652/235328332-d03e3070-c809-46ef-99fa-0e2cfaaf7155.png)
 
 Any value must be between -16127 and 16383.
 
