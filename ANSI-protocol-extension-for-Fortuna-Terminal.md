@@ -4,7 +4,7 @@ When the terminal receives the byte `FD`, it enters **graphics mode**. This is a
 
 Moving from text mode to graphics mode and vice-versa can take up to 1 second. It's recommended that after sending the command, the communication is flushed and the client waits before sending more data.
 
-When operating in graphics mode, the integers are sent in using this compression scheme.
+When operating in graphics mode, the integers are sent in using this compression scheme:
 
 ![image](https://user-images.githubusercontent.com/84652/235328332-d03e3070-c809-46ef-99fa-0e2cfaaf7155.png)
 
