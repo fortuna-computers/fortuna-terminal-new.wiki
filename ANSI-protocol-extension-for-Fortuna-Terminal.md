@@ -2,6 +2,8 @@
 
 When the terminal receives the sequence `FD 03`, it enters **graphics mode**. This is a binary protocol that allows the management of graphics, audio and input devices.
 
+Moving from text mode to graphics mode and vice-versa can take up to 1 second. It's recommended that after sending the command, the communication is flushed and the client waits before sending more data.
+
 The data format is this:
 
 * Command is always a 0-255 byte.
