@@ -6,7 +6,7 @@ Moving from text mode to graphics mode and vice-versa can take up to 1 second. I
 
 When operating in graphics mode, the integers are sent in using this compression scheme:
 
-![image](https://user-images.githubusercontent.com/84652/235328332-d03e3070-c809-46ef-99fa-0e2cfaaf7155.png)
+![image](https://user-images.githubusercontent.com/84652/235328909-6274eccc-8543-4f41-a1a5-1c71e5d67855.png)
 
 Any value must be between -16127 and 16383. The terminal itself never sends data in RLE format, but it can accept from the computer.
 
