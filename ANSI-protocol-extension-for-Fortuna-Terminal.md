@@ -179,7 +179,7 @@ Whenever a collision happens between two subscribed sprites, the following notif
 | Sequence   | Action                                          |
 |------------|-------------------------------------------------|
 | `9` P1 P1  | A collision happened between sprites P1 and P2. |
-| `10` P1 P2 | A collision happened between sprites P1 and P2. |
+| `10` P1 P2 | A separation happened between sprites P1 and P2. |
 
 
 # Audio
