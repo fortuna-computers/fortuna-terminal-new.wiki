@@ -140,21 +140,21 @@ These are the commands to draw graphics. Fortuna terminal is a state machine, so
 | Sequence         | Action                                                                 |
 |------------------|------------------------------------------------------------------------|
 | `16 P1`          | Set background color on the background layer                           |
-| `17 P1`/`12 P1`  | Enable (`11`) or disable (`12`) layer P1                               |
-| `18 P1 P2 P3 P4` | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
+| `17 P1`/`18 P1`  | Enable (`17`) or disable (`18`) layer P1                               |
+| `19 P1 P2 P3 P4` | Configure tile map. On layer P1, set the map (P2) at position (P3, P4) |
 
 ### Sprite draw
 
 | Sequence        | Action                                                               |
 |-----------------|----------------------------------------------------------------------|
-| `19 P1 P2`      | Define sprite P1 image (P2)                                          |
-| `20 P1 P2 P3`   | Define sprite P1 position (x: P2, y: P3)                             |
-| `21 P1`         | Define sprite P1 visible                                             |
-| `22 P1`         | Define sprite P1 invisible                                           |
-| `23 P1`/`24 P1` | Define sprite P1 mirrored (`23`) or not mirrored (`24`) horizontally |
+| `20 P1 P2`      | Define sprite P1 image (P2)                                          |
+| `21 P1 P2 P3`   | Define sprite P1 position (x: P2, y: P3)                             |
+| `22 P1`         | Define sprite P1 visible                                             |
+| `23 P1`         | Define sprite P1 invisible                                           |
+| `24 P1`/`24 P1` | Define sprite P1 mirrored (`23`) or not mirrored (`24`) horizontally |
 | `25 P1`/`26 P1` | Define sprite P1 mirrored (`25`) or not mirrored (`26`) horizontally |
-| `27 P1 P2`      | Define sprite P1 Z-order                                             |
-| `28 P1 P2`      | Lock sprite P1 to the position of the layer P2 (use -1 to unlock)    |
+| `26 P1 P2`      | Define sprite P1 Z-order                                             |
+| `27 P1 P2`      | Lock sprite P1 to the position of the layer P2 (use -1 to unlock)    |
 
 ### Text
 
@@ -162,17 +162,17 @@ Text can be written on the screen using the following sequences. The graphics te
 
 | Sequence           | Action                                            |
 |--------------------|---------------------------------------------------|
-| `29 P1 P2 [VV...]` | Write zero terminated string in position P1, P2   |
-| `30 P1 P2`         | Set text color to be background P1, foreground P2 |
-| `31`               | Clear text of the whole screen                    |
+| `28 P1 P2 [VV...]` | Write zero terminated string in position P1, P2   |
+| `29 P1 P2`         | Set text color to be background P1, foreground P2 |
+| `30`               | Clear text of the whole screen                    |
 
 ## Sprite collisions
 
 | Sequence   | Action                                                          |
 |------------|-----------------------------------------------------------------|
-| `32 P1 P2` | Subscribe to receive collisions between sprite P1 and P2.       |
-| `33 P1 P2` | Unsubscribe to not receive collisions between sprite P1 and P2. |
-| `34`       | Remove all collision subscriptions.                             |
+| `31 P1 P2` | Subscribe to receive collisions between sprite P1 and P2.       |
+| `32 P1 P2` | Unsubscribe to not receive collisions between sprite P1 and P2. |
+| `33`       | Remove all collision subscriptions.                             |
 
 Whenever a collision happens between two subscribed sprites, the following notification is sent:
 
