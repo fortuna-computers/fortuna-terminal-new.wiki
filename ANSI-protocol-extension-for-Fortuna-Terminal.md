@@ -44,7 +44,7 @@ The purpose of this is to avoid that the communication goes out of sync of one b
 
 | Sequence      | Action       |
 |---------------|--------------|
-| `54 EE 28 C2` | End of frame |
+| `54 EE C2 28` | End of frame |
 
 # Mouse input
 
