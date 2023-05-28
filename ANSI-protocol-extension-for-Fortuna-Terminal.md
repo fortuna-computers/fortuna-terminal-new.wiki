@@ -115,7 +115,7 @@ These are calls used to setup the state machine sprites and tiles. Sprites and t
 | `14 P1 P2 [VV * 256]`    | Create/update image P1 with transparent color P2 followed byte the 256 pixel colors.                                                                                     |
 | `15 P1 P2 P3 [VV * w*h]` | Create/update map P1 with width P2 and height P3, followed by the list of tile indexes. A negative tile index can be used when there should be no tile at that position. |
 
-Image and map creation will respond with a checksum of the image/map. If the checksum is not correct, the image/map can be sent again.
+Image and map creation will respond with a checksum of the image/map. If the checksum is not correct, the image/map can be sent again. The algorithm used for checksum is [Fletcher16](https://en.wikipedia.org/wiki/Fletcher%27s_checksum), composed of two values.
 
 | Sequence  | Action                            |
 |-----------|-----------------------------------|
