@@ -14,6 +14,12 @@ Some commands require a response. The response itself is asynchronous, and it ca
 
 ---
 
+## Swapping to graphics mode while in text mode
+
+To swap to graphics mode while in text mode, the following character sequence of bytes must be sent:
+
+`1 24 112 5`
+
 # Configuration
 
 These options configure or get information about Fortuna Terminal.
